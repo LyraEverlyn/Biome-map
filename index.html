@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[[Biome map]]</title>
+  <!-- Original tool: "Bản Đồ Biome Hành Tinh Miras/Horas" © 2026 Tamon-Nhung, MIT License (see LICENSE). -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- #region [Toolbar] -->
+  <header class="tb">
+    <div class="brand">
+      <h1>[[Biome map]]</h1>
+      <small id="subtitle">Mini World: CREATA · Mira 1.7.15</small>
+    </div>
+    <div class="seg" role="group" aria-label="[[Planet]]">
+      <button type="button" data-act="planetMira" id="planetMira">Mira</button>
+      <button type="button" data-act="planetHoras" id="planetHoras">Horas</button>
+    </div>
+    <div class="seg sub" id="horasLayer" role="group" aria-label="[[Horas layer]]" hidden>
+      <button type="button" data-act="horasAir" id="horasAir">[[Sky islands]]</button>
+      <button type="button" data-act="horasSurf" id="horasSurf">[[Surface]]</button>
+    </div>
+    <div class="sep"></div>
+    <div class="goto">
+      <label for="gx">X</label><input id="gx" type="number" value="0">
+      <label for="gz">Z</label><input id="gz" type="number" value="0">
+      <button type="button" class="go" data-act="goto">[[Go to]]</button>
+    </div>
+    <button type="button" class="btn btn-sm pill" data-act="home">[[Back to (0, 0)]]</button>
+    <button type="button" class="btn btn-sm pill gold" data-act="goSpawn" id="goSpawnBtn">[[Go to Spawn]]</button>
+    <div class="grow"></div>
+    <button type="button" class="btn pill" data-act="exportPng">[[Export PNG]]</button>
+  </header>
+  <!-- #endregion -->
+
+  <div class="main">
+    <!-- #region [Left panel] world + layers -->
+    <aside class="side" id="left">
+      <div class="side-in">
+        <section class="sec" data-sec="world">
+          <h2 class="sec-h"><button type="button" class="sec-t" data-act="toggleSec"><i class="fa-solid fa-chevron-down chev"></i>[[World]]</button>
+            <button type="button" class="fold" data-act="foldLeft" title="[[Collapse panel]]" aria-label="[[Collapse panel]]">‹</button></h2>
+          <div class="sec-b">
+            <label class="lab" for="seed">[[World code]]</label>
+            <div class="field"><input id="seed" class="mono" spellcheck="false" autocomplete="off" placeholder="[[Type a code…]]"><button type="button" class="in-btn" data-act="randomSeed">[[Random]]</button></div>
+            <span class="lab">[[Mode]] <small>[[(moves the Spawn point)]]</small></span>
+            <div class="seg full" id="modeSeg">
+              <button type="button" data-act="modeSurvival" data-v="survival">[[Survival]]</button>
+              <button type="button" data-act="modeCreative" data-v="creative">Dev</button>
+            </div>
+            <span class="lab">[[Biome size]]</span>
+            <div class="seg full" id="sizeSeg">
+              <button type="button" data-act="sizeDefault" data-v="1">[[Default · 4]]</button>
+              <button type="button" data-act="sizeLarge" data-v="3">[[Large · 6]]</button>
+            </div>
+            <button type="button" class="btn btn-primary pill gen" data-act="generate">[[Generate map]]</button>
+          </div>
+        </section>
+        <section class="sec" data-sec="layers">
+          <h2 class="sec-h"><button type="button" class="sec-t" data-act="toggleSec"><i class="fa-solid fa-chevron-down chev"></i>[[Layers]]</button></h2>
+          <div class="sec-b layers" id="layers">
+            <div class="lgrp">[[Markers]]</div>
+            <label class="layer" title="[[Starting Spawn point for Survival / Dev]]"><span class="nm">Spawn</span><input type="checkbox" class="sw" data-layer="showSpawn"></label>
+            <label class="layer mira-only"><span class="nm">[[Snow mountains]]</span><span class="cnt" id="cntSnowy">0</span><input type="checkbox" class="sw" data-layer="showSnowyMtn"></label>
+            <label class="layer mira-only" title="[[Volcanoes (42–46) and Volcano altars]]"><span class="nm">[[Volcanoes]]</span><span class="cnt" id="cntVolcano">0</span><input type="checkbox" class="sw" data-layer="showVolcano"></label>
+            <label class="layer mira-only" title="[[Oases (47–48)]]"><span class="nm">[[Oases]]</span><span class="cnt" id="cntOasis">0</span><input type="checkbox" class="sw" data-layer="showOasis"></label>
+            <div class="lgrp mira-only">[[Zones]]</div>
+            <label class="layer mira-only" title="[[Highlights biomes that can spawn villages (19, 61), treasure and pirates (50–55), coral reefs (49), ice altars (57–60, 62), and the 25-chunk (400 block) no-spawn ring]]"><span class="nm">[[Villages / Treasure]]</span><input type="checkbox" class="sw" data-layer="showRngZones"></label>
+            <label class="layer mira-only"><span class="nm">[[Sky islands]] <small>[[(approx.)]]</small></span><input type="checkbox" class="sw" data-layer="showAirIsland"></label>
+            <div class="lgrp">[[Grid]]</div>
+            <label class="layer"><span class="nm">Chunk</span><input type="checkbox" class="sw" data-layer="showChunkGrid"></label>
+            <label class="layer"><span class="nm">[[512 regions]]</span><input type="checkbox" class="sw" data-layer="showRegionGrid"></label>
+            <label class="layer" title="[[Use 1:1 Voronoi when reading the biome under a point]]"><span class="nm">Voronoi 1:1</span><input type="checkbox" class="sw" data-layer="useVoronoi"></label>
+          </div>
+        </section>
+      </div>
+      <button type="button" class="rail" data-act="unfoldLeft" title="[[Expand panel]]"><span>[[World · Layers]]</span></button>
+    </aside>
+    <!-- #endregion -->
+
+    <!-- #region [Map] -->
+    <main class="map" id="map">
+      <canvas id="canvas"></canvas>
+      <div class="fl chips">
+        <div class="chip" id="loadChip" hidden></div>
+        <div class="chip" id="filterChip" hidden><span class="sq" id="filterSq"></span>[[Filter:]] <b id="filterName"></b><button type="button" data-act="clearFilter" aria-label="[[Clear filter]]">✕</button></div>
+      </div>
+      <div class="fl zoom">
+        <button type="button" data-act="zoomIn" aria-label="[[Zoom in]]">+</button>
+        <span id="zoomLabel">0.75×</span>
+        <button type="button" data-act="zoomOut" aria-label="[[Zoom out]]">−</button>
+      </div>
+      <div class="fl scale"><b id="scaleLine"></b><span id="scaleText">128 block</span></div>
+    </main>
+    <!-- #endregion -->
+
+    <!-- #region [Right panel] pin + nearest + biomes -->
+    <aside class="side right" id="right">
+      <button type="button" class="rail" data-act="unfoldRight" title="[[Expand panel]]"><span>[[Pin · Find · Biomes]]</span></button>
+      <div class="side-in">
+        <section class="sec" data-sec="pin">
+          <h2 class="sec-h"><button type="button" class="fold" data-act="foldRight" title="[[Collapse panel]]" aria-label="[[Collapse panel]]">›</button>
+            <button type="button" class="sec-t" data-act="toggleSec"><i class="fa-solid fa-chevron-down chev"></i>[[Pinned point]]</button>
+            <button type="button" class="act link" data-act="unpin" id="unpinBtn" hidden>[[Unpin]]</button></h2>
+          <div class="sec-b"><div class="pincard" id="pinCard"></div></div>
+        </section>
+        <section class="sec" data-sec="find">
+          <h2 class="sec-h"><button type="button" class="sec-t" data-act="toggleSec"><i class="fa-solid fa-chevron-down chev"></i>[[Find nearest]]</button><span class="act" id="fromLabel"></span></h2>
+          <div class="sec-b">
+            <div class="find"><div class="field"><select id="target"></select></div><button type="button" class="btn btn-primary pill" data-act="findNearest" id="findBtn">[[Find]]</button></div>
+            <div class="result" id="result" hidden></div>
+          </div>
+        </section>
+        <section class="sec grow-sec" data-sec="biomes">
+          <h2 class="sec-h"><button type="button" class="sec-t" data-act="toggleSec"><i class="fa-solid fa-chevron-down chev"></i>[[Biomes]]</button><button type="button" class="act link" data-act="clearFilter" id="clearFilterBtn" hidden>[[Clear filter]]</button></h2>
+          <div class="sec-b rlist">
+            <div class="field bsearch"><input id="bsearch" spellcheck="false" placeholder="[[Search biome name or ID…]]"></div>
+            <div id="legend"></div>
+          </div>
+        </section>
+      </div>
+    </aside>
+    <!-- #endregion -->
+  </div>
+
+  <!-- #region [Status bar] -->
+  <footer class="st">
+    <span>[[Coords]] <b id="stXZ">X 0 · Z 0</b></span>
+    <span>Chunk <b id="stChunk">(0, 0)</b></span>
+    <span id="stBiome"><span class="sq"></span>—</span>
+    <span class="r">[[Seed]] <b id="stSeed"></b></span>
+    <span id="stMode"></span>
+    <span class="credit">[[Original by]] <b>Tamon-Nhung</b> · MIT</span>
+  </footer>
+  <!-- #endregion -->
+
+  <!-- engine.js: biome generator (also the Web Worker). standalone.js right before app.js. -->
+  <script src="js/engine.js"></script>
+  <script src="js/standalone.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
