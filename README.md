@@ -22,4 +22,5 @@ and rebuilds the interface for Studio.
 
 ## Changes
 
+- **1.0.1** Bigger, centered fold buttons for the side panels.
 - **1.0.0** First Studio version: new layout (toolbar, World / Layers panel, Pin / Find / Biomes panel, status bar), foldable panels, English / Vietnamese text.

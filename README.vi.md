@@ -22,4 +22,5 @@ và làm lại giao diện cho Studio.
 
 ## Thay đổi
 
+- **1.0.1** Nút thu gọn 2 bảng bên to hơn và nằm chính giữa.
 - **1.0.0** Bản Studio đầu tiên: bố cục mới (thanh công cụ, bảng Thế giới / Lớp hiển thị, bảng Ghim / Tìm / Quần xã, thanh trạng thái), thu gọn được 2 bảng bên, chữ tiếng Anh / tiếng Việt.
